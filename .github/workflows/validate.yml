@@ -1,4 +1,4 @@
-name: Validate Opsora
+name: Validate IssuePilot
 on:
   push:
     branches: [main]

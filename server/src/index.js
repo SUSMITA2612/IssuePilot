@@ -39,7 +39,7 @@ app.use(cors(corsOptions));
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 500, standardHeaders: true, legacyHeaders: false }));
-app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'Opsora API' }));
+app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'IssuePilot API' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/incidents', incidentRoutes);
 app.use('/api/users', userRoutes);
@@ -79,7 +79,7 @@ io.on('connection', socket => {
 const port = process.env.PORT || 5000;
 connectDB().then(() => {
   initQueue(io);
-  server.listen(port, '0.0.0.0', () => console.log(`Opsora API listening on port ${port}`));
+  server.listen(port, '0.0.0.0', () => console.log(`IssuePilot API listening on port ${port}`));
 }).catch(err => {
   console.error('Database connection failed:', err.message);
   process.exit(1);

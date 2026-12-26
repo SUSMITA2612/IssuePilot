@@ -1,6 +1,6 @@
-# Opsora — Real-Time Incident Management & Response Platform
+# IssuePilot — Real-Time Incident Management & Response Platform
 
-Opsora is a full-stack incident management application for teams to report, assign, track and resolve operational incidents. It includes role-based access control, live updates with Socket.IO, an incident activity timeline, comments, notifications and optional automated escalation jobs with Redis + BullMQ.
+IssuePilot is a full-stack incident management application for teams to report, assign, track and resolve operational incidents. It includes role-based access control, live updates with Socket.IO, an incident activity timeline, comments, notifications and optional automated escalation jobs with Redis + BullMQ.
 
 > **Project status:** deployable full-stack MVP / portfolio project. The source is prepared for GitHub and common hosting providers. You must connect your own MongoDB and (for automated escalation) Redis services, configure environment variables, and complete the verification checklist below before presenting it as production-ready. No live deployment or production load test is included.
 
@@ -48,7 +48,7 @@ npm -v
 
 ### 2. Extract and open the project
 
-Extract the ZIP. In VS Code, choose **File → Open Folder** and select the `opsora` folder (the one containing this README and `package.json`).
+Extract the ZIP. In VS Code, choose **File → Open Folder** and select the `IssuePilot` folder (the one containing this README and `package.json`).
 
 ### 3. Start MongoDB and Redis
 
@@ -69,7 +69,7 @@ Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client
 ```env
 NODE_ENV=development
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/opsora
+MONGO_URI=mongodb://127.0.0.1:27017/issuepilot
 JWT_SECRET=replace-with-a-long-random-secret-at-least-32-characters
 CLIENT_URL=http://localhost:5173
 REDIS_URL=redis://127.0.0.1:6379
@@ -120,7 +120,7 @@ npm run build
 For security, public registration always creates a `reporter` account. Register through the app, then promote your own account using MongoDB Shell (`mongosh`):
 
 ```javascript
-use opsora
+use issuepilot
 db.users.updateOne(
   { email: "your-email@example.com" },
   { $set: { role: "admin" } }
@@ -149,7 +149,7 @@ The recommended beginner-friendly setup is **MongoDB Atlas + Render (backend) + 
 1. Create a free MongoDB Atlas project and cluster.
 2. Create a database user with a strong password.
 3. In Network Access, allow the hosting provider to connect. For a quick portfolio deployment you may temporarily allow `0.0.0.0/0`, but use a least-privilege/network-restricted setup where possible.
-4. Copy the Node.js connection string and replace the password placeholder. Use a database name such as `opsora`.
+4. Copy the Node.js connection string and replace the password placeholder. Use a database name such as `issuepilot`.
 
 ### B. Deploy the backend to Render
 
@@ -158,10 +158,10 @@ A `render.yaml` Blueprint is included in the repository.
 1. Push this project to a GitHub repository (instructions below).
 2. Sign in to Render and choose **New → Blueprint**.
 3. Connect your GitHub repository and select the repository containing `render.yaml`.
-4. Render detects the Blueprint and creates the `opsora-api` web service. Confirm the service settings.
+4. Render detects the Blueprint and creates the `issuepilot-api` web service. Confirm the service settings.
 5. In the Render service's Environment settings, set:
    - `MONGO_URI` = your MongoDB Atlas connection string
-   - `CLIENT_URL` = your future Vercel frontend URL (for example `https://opsora-yourname.vercel.app`)
+   - `CLIENT_URL` = your future Vercel frontend URL (for example `https://issuepilot-yourname.vercel.app`)
    - `REDIS_URL` = your managed Redis URL (optional, but required for automatic escalation)
    - `JWT_SECRET` = a unique random secret of at least 32 characters (Render can generate it from the Blueprint)
 6. Deploy. Confirm `https://YOUR-API.onrender.com/api/health` returns JSON with `"status":"ok"`.
@@ -209,14 +209,14 @@ Free hosting tiers may sleep when idle and can have cold starts or resource limi
 ## Upload to GitHub
 
 1. Create a **new empty repository** on GitHub. Do not add a README or license there because this project already contains files.
-2. Extract the ZIP and open the `opsora` project root in VS Code.
+2. Extract the ZIP and open the `IssuePilot` project root in VS Code.
 3. Open **Terminal → New Terminal** and run:
 
 ```bash
 git init
 git add .
 git status
-git commit -m "Initial commit: Opsora incident management platform"
+git commit -m "Initial commit: IssuePilot incident management platform"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
 git push -u origin main
@@ -250,7 +250,7 @@ Protected HTTP routes require `Authorization: Bearer <token>`. Socket.IO authent
 ## Repository structure
 
 ```text
-opsora/
+IssuePilot/
 ├── .github/workflows/validate.yml
 ├── client/                 # React + Vite frontend
 │   ├── src/App.jsx         # Application screens and interactions

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: opsora-api
+    name: issuepilot-api
     runtime: node
     rootDir: server
     buildCommand: npm install

@@ -1,5 +1,5 @@
 {
-  "name": "opsora-server", "version": "1.0.0", "type": "module",
+  "name": "issuepilot-server", "version": "1.0.0", "type": "module",
   "scripts": {"dev": "nodemon src/index.js", "start": "node src/index.js"},
   "dependencies": {
     "bcryptjs": "^2.4.3", "bullmq": "^5.34.10", "cors": "^2.8.5", "dotenv": "^16.4.7",
