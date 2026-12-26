@@ -1,0 +1,14 @@
+{
+  "name": "opsora-incident-management",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Real-time incident management and response platform",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "check:server": "node --check server/src/index.js && find server/src -name '*.js' -print0 | xargs -0 -n1 node --check"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}
